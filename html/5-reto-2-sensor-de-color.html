@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html id="exe-page-mx7zspk1-b7e733efk" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="eXeLearning v4.0.6" name="generator"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="5" name="exe-pass-score"/>
+<link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" type="text/html"/>
+<title>5. RETO 2: Sensores del Astro Pi | Astro Pi Mission Zero – Comenzamos a programar con Python</title>
+<link href="../libs/favicon.ico" rel="icon" type="image/x-icon"/>
+<meta content="REA de investigación aeroespacial aplicada al aula. Programación en Python y Astro Pi Mission Zero, edición 2026/27, para Educación Secundaria." name="description"/>
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link href="../libs/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<script src="../idevices/udl-content/udl-content.js"></script><link href="../idevices/udl-content/udl-content.css" rel="stylesheet"/>
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link href="../libs/exe_effects/exe_effects.css" rel="stylesheet"/>
+<script src="../libs/exe_highlighter/exe_highlighter.js"> </script>
+<link href="../libs/exe_highlighter/exe_highlighter.css" rel="stylesheet"/>
+<script src="../libs/exe_tooltips/exe_tooltips.js"> </script>
+<script src="../libs/exe_tooltips/jquery.qtip.min.js"> </script>
+<script src="../libs/exe_tooltips/imagesloaded.pkg.min.js"> </script>
+<link href="../libs/exe_tooltips/jquery.qtip.min.css" rel="stylesheet"/>
+<link href="../content/css/base.css" rel="stylesheet"/><script src="../theme/style.js"> </script><link href="../theme/style.css" rel="stylesheet"/>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mx7zspk1-b7e733efk" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a class="main-node no-ch" href="../index.html">Astro Pi Mission Zero – Comenzamos a programar con Python</a>
+</li>
+<li> <a class="no-ch" href="../html/1-antes-de-empezar.html">1. Antes de empezar</a>
+</li>
+<li> <a class="no-ch" href="../html/2-que-es-un-astro-pi.html">2. ¿Qué es un Astro Pi?</a>
+</li>
+<li> <a class="no-ch" href="../html/3-comenzamos-en-el-simulador-oficial.html">3. Comenzamos en el simulador oficial</a>
+</li>
+<li> <a class="no-ch" href="../html/4-reto-1-pixel-art-y-animacion.html">4. RETO 1: PET – Diseña y anima tu mascota</a>
+</li>
+<li class="active"> <a class="active no-ch" href="../html/5-reto-2-sensor-de-color.html">5. RETO 2: Sensores del Astro Pi</a>
+</li>
+<li> <a class="no-ch" href="../html/6-reto-final-codigo-para-el-concurso.html">6. RETO FINAL: Código para el concurso</a>
+</li>
+<li> <a class="no-ch" href="../html/7-concluyamos.html">7. Concluyamos</a>
+</li>
+<li> <a class="no-ch" href="../html/creditos.html">Créditos</a>
+</li>
+</ul>
+</nav><main class="page" id="page-mx7zspk1-b7e733efk">
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">6</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">9</strong></span></p>
+<div class="package-header"><p class="package-title">Astro Pi Mission Zero – Comenzamos a programar con Python</p></div>
+<div class="page-header"><h1 class="page-title">5. RETO 2: Sensores del Astro Pi</h1></div>
+</header><div class="page-content" id="page-content-page-mx7zspk1-b7e733efk">
+<article class="box" id="block-mx7zspk3-zabisltci">
+<header class="box-head no-icon"><h2 class="box-title">Un fondo que cambia con la luz</h2>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-3uf4xk8ef"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Hasta ahora, has elegido manualmente los colores. Pero en la ISS queremos que nuestro programa responda al entorno: el sensor de color y luminosidad mide la luz y proporciona sus componentes RGB.</p><p style="text-align:center"><img alt="Una flor con tres colores de fondo obtenidos del sensor" src="../content/resources/sensor_color_2026.png" style="max-width:100%;height:auto" width="850"/></p><p>El dibujo permanece igual; únicamente cambia el color que usamos para el fondo.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-w5h621i4h">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_eng_orientaciones.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Leemos el sensor de color</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-s574ja7im"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>El sensor está configurado en las primeras líneas del programa. Para obtener una lectura, utilizamos <code>sense.color</code>. Después construimos la tupla RGB con sus tres componentes.</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>rgb = sense.color
+c = (rgb.red, rgb.green, rgb.blue)</code></pre></div></div><p>Coloca estas líneas después de las variables de color y <strong>antes de crear la lista de píxeles</strong>. Así las casillas con la letra c tendrán el color detectado.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-c5q96xihy">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_exp_tareagrupal.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Prueba el sensor en el simulador</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-3lme4yw0n"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Abre el <a href="https://missions.astro-pi.org/mz/code_submissions/new" rel="noopener noreferrer" target="_blank">editor oficial</a> y ejecuta el programa. Cambia el selector de color del emulador y vuelve a pulsar Run. ¿Se modifica el fondo? Prueba con azul, rojo y verde. Si no cambia, revisa dónde has colocado la lectura del sensor.</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+sense.set_rotation(270)
+sense.color.gain = 60
+sense.color.integration_cycles = 64
+
+c = (0, 0, 0)       # Fondo negro
+y = (255, 20, 147)  # Rosa
+q = (255, 255, 0)   # Amarillo
+m = (34, 139, 34)   # Verde
+
+rgb = sense.color
+c = (rgb.red, rgb.green, rgb.blue)
+
+imagen = [
+    c, c, y, y, y, c, c, c,
+    c, y, y, q, y, y, c, c,
+    c, y, q, q, q, y, c, c,
+    c, c, y, y, y, c, c, c,
+    c, c, c, m, c, c, c, c,
+    c, c, m, m, c, m, c, c,
+    c, c, c, m, m, m, c, c,
+    c, c, c, m, c, c, c, c,
+]
+
+sense.set_pixels(imagen)
+sleep(3)</code></pre></div></div><p>Este programa muestra una imagen durante tres segundos y utiliza el sensor para definir el fondo. Puedes sustituir la flor por tu propio diseño.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-zhz5qlvub">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_rep_pasos.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Ampliación: actualiza el fondo en tiempo real</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-jmj0t3q0b"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Si queremos que el fondo se actualice mientras el programa está en marcha, podemos repetir la lectura dentro de un bucle. En cada vuelta se mide el color, se reconstruye la imagen y se muestra durante un segundo.</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+sense.set_rotation(270)
+sense.color.gain = 60
+sense.color.integration_cycles = 64
+
+c = (0, 0, 0)       # Fondo negro
+y = (255, 20, 147)  # Rosa
+q = (255, 255, 0)   # Amarillo
+m = (34, 139, 34)   # Verde
+
+for i in range(20):
+    rgb = sense.color
+    c = (rgb.red, rgb.green, rgb.blue)
+    imagen = [
+        c, c, y, y, y, c, c, c,
+        c, y, y, q, y, y, c, c,
+        c, y, q, q, q, y, c, c,
+        c, c, y, y, y, c, c, c,
+        c, c, c, m, c, c, c, c,
+        c, c, m, m, c, m, c, c,
+        c, c, c, m, m, m, c, c,
+        c, c, c, m, c, c, c, c,
+    ]
+    sense.set_pixels(imagen)
+    sleep(1)
+
+sense.clear()</code></pre></div></div><p>Cambia el selector de color mientras el programa se ejecuta. Verás cómo el fondo responde a la siguiente lectura. El bucle dura unos 20 segundos, con margen respecto al máximo de 30 segundos.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-zb53wxmh2">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_exp_coproducciontxt.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">¿Por qué es importante la indentación?</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-4rm6czbvo"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>En Python, la indentación indica qué instrucciones forman parte del bucle. Usa cuatro espacios al principio de cada línea que deba repetirse.</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>for i in range(20):
+    rgb = sense.color
+    sleep(1)
+
+sense.clear()</code></pre></div></div><p>La orden <code>sense.clear()</code> se ejecuta una sola vez cuando termina el bucle. No uses <code>while True</code> en el programa que envíes: debe acabar antes de 30 segundos.</p><p>También puedes usar <code>while contador &lt; limite:</code> con un contador que aumenta en cada vuelta. Lo importante es que el bucle termine. Consulta el RETO PET para calcular el límite según tus escenas.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-wcit4xv9i">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_eng_objetivos.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Reto de ampliación: PET con sensor de color</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-afyrd9wpv"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><h3>Combina el sensor de color con tu mascota</h3><p>Para el concurso, lee el sensor antes de definir las listas. Así, cada posición de fondo utiliza el RGB medido. No hace falta leer el sensor en cada vuelta: una lectura inicial es suficiente si el fondo se construye con ella. Este ejemplo utiliza 12 vueltas de dos escenas de un segundo (24 s de pausas), dejando margen para el sensor y las demás instrucciones. Sustituye los fotogramas por tu diseño.</p><pre style="background:#f1f5f9;color:#14243b;padding:16px;border-radius:8px;overflow:auto"><code class="language-python">from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+sense.set_rotation(270)
+
+sense.color.gain = 60
+sense.color.integration_cycles = 64
+rgb = sense.color
+c = (rgb.red, rgb.green, rgb.blue) # Fondo medido
+n = (255, 140, 0)   # Naranja
+a = (255, 255, 255) # Blanco
+
+pet1 = [
+    c, c, c, c, c, c, c, c,
+    c, n, n, c, c, n, n, c,
+    c, n, n, n, n, n, n, c,
+    c, n, a, n, a, n, c, c,
+    c, n, n, n, n, n, n, c,
+    c, c, n, n, n, n, c, n,
+    c, c, n, c, c, n, n, c,
+    c, c, c, c, c, c, c, c,
+]
+
+pet2 = [
+    c, c, c, c, c, c, c, c,
+    c, n, n, c, c, n, n, c,
+    c, n, n, n, n, n, n, c,
+    c, n, c, n, c, n, c, c,
+    c, n, n, n, n, n, n, c,
+    c, c, n, n, n, n, c, c,
+    c, c, n, c, c, n, c, n,
+    c, c, c, c, c, c, c, c,
+]
+
+contador = 0
+while contador &lt; 12:
+    sense.set_pixels(pet1)
+    sleep(1)
+    sense.set_pixels(pet2)
+    sleep(1)
+    contador = contador + 1
+
+sense.clear()</code></pre><p>Comprueba en el editor oficial los tres criterios: sin errores, sensor de color y LED. Cambia el color simulado y vuelve a ejecutar para comprobar cómo cambia el fondo.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-37ae89b6fc7648e5">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_eng_objetivos.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Ampliación de aula: temperatura y humedad</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-2c18302ae1294533"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>La placa Sense HAT también cuenta con sensores ambientales. La <strong>temperatura</strong> se mide en grados Celsius (°C); la <strong>humedad relativa</strong> indica el porcentaje de vapor de agua respecto al máximo posible a esa temperatura (0–100 %).</p><p>Estas prácticas son de ampliación para el aula: no son necesarias para Mission Zero 2026/27. El editor de la misión está centrado en el sensor de color; no damos por hecho que simule la humedad o la temperatura. Puedes usar una Raspberry Pi con Sense HAT, o el <a href="https://sense-emu.readthedocs.io/en/stable/sense_emu_gui.html" rel="noopener" target="_blank">emulador de escritorio Sense HAT</a> con <code>from sense_emu import SenseHat</code> en lugar de <code>from sense_hat import SenseHat</code>.</p><pre style="background:#f1f5f9;color:#14243b;padding:16px;border-radius:8px;overflow:auto"><code class="language-python">from sense_hat import SenseHat
+
+sense = SenseHat()
+temperatura = sense.get_temperature()
+humedad = sense.get_humidity()
+
+print(temperatura)
+print(humedad)</code></pre><p>Las dos primeras lecturas son números decimales. Prueba el laboratorio interactivo: los deslizadores simulan las mediciones; no son lecturas de un sensor real.</p><p><a href="../content/resources/laboratorio_pet.html" rel="noopener" target="_blank">Abrir el laboratorio interactivo en otra pestaña</a> (funciona sin Internet; no ejecuta Python, sirve para experimentar con los conceptos).</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-d18f48f365094a1e">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_eng_objetivos.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Muestra letreros en la matriz LED</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-4ddf1f1dd4be4b9a"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>La orden <code>show_message()</code> transforma el texto en un letrero que se desplaza por la matriz LED. Con <code>round()</code> redondeamos la medida; con <code>str()</code> la convertimos en texto para poder unirla con las unidades. <code>scroll_speed</code> controla el desplazamiento: un valor más pequeño hace que el mensaje se desplace más rápido.</p><pre style="background:#f1f5f9;color:#14243b;padding:16px;border-radius:8px;overflow:auto"><code class="language-python">from sense_hat import SenseHat
+
+sense = SenseHat()
+sense.set_rotation(270)
+
+rojo = (255, 0, 0)
+azul = (0, 150, 255)
+negro = (0, 0, 0)
+
+t = round(sense.get_temperature(), 1)
+h = round(sense.get_humidity(), 1)
+
+sense.show_message("T: " + str(t) + " C",
+                   scroll_speed=0.08,
+                   text_colour=rojo, back_colour=negro)
+sense.show_message("H: " + str(h) + " %",
+                   scroll_speed=0.08,
+                   text_colour=azul, back_colour=negro)</code></pre><p>Por ejemplo, si el sensor mide 22,4 °C y 55,2 % de humedad, verás pasar «T: 22.4 C» y «H: 55.2 %». El punto decimal es el que utiliza Python.</p><p><strong>Reto:</strong> cambia los colores y la velocidad. Para 4.º de ESO, añade una condición: si la temperatura es superior a 28 °C, muestra CALOR; si no, muestra la lectura. Si la humedad es superior al 70 %, muestra HUMEDAD ALTA. Estos umbrales son ejemplos para practicar programación, no límites de seguridad.</p><pre style="background:#f1f5f9;color:#14243b;padding:16px;border-radius:8px;overflow:auto"><code class="language-python">if t &gt; 28:
+    sense.show_message("CALOR", text_colour=rojo)
+else:
+    sense.show_message("T: " + str(t) + " C")
+
+if h &gt; 70:
+    sense.show_message("HUMEDAD ALTA", text_colour=azul)
+else:
+    sense.show_message("H: " + str(h) + " %")</code></pre><p>Práctica independiente del código que se envía al concurso. El desplazamiento de texto consume tiempo y depende de la longitud del mensaje y de la velocidad. No mezcles estas pruebas con tu entrega oficial.</p><p><a href="../content/resources/laboratorio_pet.html" rel="noopener" target="_blank">Abrir el laboratorio interactivo en otra pestaña</a> (funciona sin Internet; no ejecuta Python, sirve para experimentar con los conceptos).</p></div></div></section></div></div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a class="nav-button nav-button-left" href="../html/4-reto-1-pixel-art-y-animacion.html" title="Anterior"><span>Anterior</span></a>
+<a class="nav-button nav-button-right" href="../html/6-reto-final-codigo-para-el-concurso.html" title="Siguiente"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div class="cc cc-by-nc-sa" id="packageLicense"> <p> <span class="license-label">Licencia: </span><a class="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons: Reconocimiento - no comercial - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" rel="noopener" target="_blank"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>

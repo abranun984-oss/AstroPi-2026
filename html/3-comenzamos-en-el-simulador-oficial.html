@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+
+<html id="exe-page-mx7zspk1-sk8gwq1ca" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="eXeLearning v4.0.6" name="generator"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="5" name="exe-pass-score"/>
+<link href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license" type="text/html"/>
+<title>3. Comenzamos en el simulador oficial | Astro Pi Mission Zero – Comenzamos a programar con Python</title>
+<link href="../libs/favicon.ico" rel="icon" type="image/x-icon"/>
+<meta content="REA de investigación aeroespacial aplicada al aula. Programación en Python y Astro Pi Mission Zero, edición 2026/27, para Educación Secundaria." name="description"/>
+<script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link href="../libs/bootstrap/bootstrap.min.css" rel="stylesheet"/>
+<script src="../idevices/udl-content/udl-content.js"></script><link href="../idevices/udl-content/udl-content.css" rel="stylesheet"/>
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link href="../libs/exe_effects/exe_effects.css" rel="stylesheet"/>
+<script src="../libs/exe_highlighter/exe_highlighter.js"> </script>
+<link href="../libs/exe_highlighter/exe_highlighter.css" rel="stylesheet"/>
+<script src="../libs/exe_tooltips/exe_tooltips.js"> </script>
+<script src="../libs/exe_tooltips/jquery.qtip.min.js"> </script>
+<script src="../libs/exe_tooltips/imagesloaded.pkg.min.js"> </script>
+<link href="../libs/exe_tooltips/jquery.qtip.min.css" rel="stylesheet"/>
+<link href="../content/css/base.css" rel="stylesheet"/><script src="../theme/style.js"> </script><link href="../theme/style.css" rel="stylesheet"/>
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#page-mx7zspk1-sk8gwq1ca" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li> <a class="main-node no-ch" href="../index.html">Astro Pi Mission Zero – Comenzamos a programar con Python</a>
+</li>
+<li> <a class="no-ch" href="../html/1-antes-de-empezar.html">1. Antes de empezar</a>
+</li>
+<li> <a class="no-ch" href="../html/2-que-es-un-astro-pi.html">2. ¿Qué es un Astro Pi?</a>
+</li>
+<li class="active"> <a class="active no-ch" href="../html/3-comenzamos-en-el-simulador-oficial.html">3. Comenzamos en el simulador oficial</a>
+</li>
+<li> <a class="no-ch" href="../html/4-reto-1-pixel-art-y-animacion.html">4. RETO 1: PET – Diseña y anima tu mascota</a>
+</li>
+<li> <a class="no-ch" href="../html/5-reto-2-sensor-de-color.html">5. RETO 2: Sensores del Astro Pi</a>
+</li>
+<li> <a class="no-ch" href="../html/6-reto-final-codigo-para-el-concurso.html">6. RETO FINAL: Código para el concurso</a>
+</li>
+<li> <a class="no-ch" href="../html/7-concluyamos.html">7. Concluyamos</a>
+</li>
+<li> <a class="no-ch" href="../html/creditos.html">Créditos</a>
+</li>
+</ul>
+</nav><main class="page" id="page-mx7zspk1-sk8gwq1ca">
+<header class="main-header"> <p class="page-counter"> <span class="page-counter-label">Página </span><span class="page-counter-content"> <strong class="page-counter-current-page">4</strong><span class="page-counter-sep">/</span><strong class="page-counter-total">9</strong></span></p>
+<div class="package-header"><p class="package-title">Astro Pi Mission Zero – Comenzamos a programar con Python</p></div>
+<div class="page-header"><h1 class="page-title">3. Comenzamos en el simulador oficial</h1></div>
+</header><div class="page-content" id="page-content-page-mx7zspk1-sk8gwq1ca">
+<article class="box" id="block-mx7zspk2-ymbdw1o1o">
+<header class="box-head no-icon"><h2 class="box-title">Nuestro primer código en Python</h2>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk2-8qmfdggoh"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Si ya has programado con Scratch, ahora vamos a dar un paso más. Python es un lenguaje de programación textual: escribimos instrucciones que el ordenador ejecuta.</p><p><strong><a href="https://missions.astro-pi.org/mz/code_submissions/new" rel="noopener noreferrer" target="_blank">Abre el simulador oficial de Mission Zero</a></strong>. No necesitas instalar nada ni usar un simulador externo. También puedes acceder desde la <a href="https://projects.raspberrypi.org/es-ES/projects/astro-pi-mission-zero" rel="noopener noreferrer" target="_blank">guía oficial en español</a>.</p><p>Al abrir un programa nuevo, encontrarás las instrucciones iniciales. Consérvalas. Si necesitas empezar desde cero, este es el bloque de configuración:</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+sense.set_rotation(270)
+sense.color.gain = 60
+sense.color.integration_cycles = 64</code></pre></div></div><p><code>SenseHat()</code> conecta con la placa; <code>set_rotation(270)</code> orienta la pantalla, y las dos últimas líneas configuran el sensor de color.</p><p>Para comprobar que funciona, añade <code>sense.clear(255, 0, 0)</code>, pulsa el botón de ejecución (Run) y observa el resultado. Después elimina esa prueba para continuar.</p><p>La comprobación oficial del sensor se completará en el reto 2.</p></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-71rtsl1b0">
+<header class="box-head">
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_rep_pasos.png" style="display:block;object-fit:contain;"/>
+</div>
+<h1 class="box-title">Colores RGB</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-m2nvq4nht"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Los colores se crean combinando tres componentes: rojo (R), verde (G) y azul (B). Cada valor está comprendido entre 0 y 255. En Python escribimos una tupla de tres números, entre paréntesis.</p><p style="text-align:center"><img alt="Mezcla aditiva de colores RGB" src="../content/resources/additive-colour-mixing.png" style="max-width:100%;height:auto" width="350"/></p><table class="exe-table" style="width:100%;text-align:center"><thead><tr><th>Rojo</th><th>Verde</th><th>Azul</th><th>Color</th></tr></thead><tbody><tr><td>255</td><td>0</td><td>0</td><td style="background:rgb(255,0,0);color:black">Rojo</td></tr><tr><td>0</td><td>255</td><td>0</td><td style="background:rgb(0,255,0);color:black">Verde</td></tr><tr><td>0</td><td>0</td><td>255</td><td style="background:rgb(0,0,255);color:white">Azul</td></tr><tr><td>255</td><td>255</td><td>0</td><td style="background:rgb(255,255,0);color:black">Amarillo</td></tr><tr><td>255</td><td>0</td><td>255</td><td style="background:rgb(255,0,255);color:black">Magenta</td></tr><tr><td>0</td><td>255</td><td>255</td><td style="background:rgb(0,255,255);color:black">Cian</td></tr><tr><td>255</td><td>255</td><td>255</td><td style="background:rgb(255,255,255);color:black">Blanco</td></tr><tr><td>0</td><td>0</td><td>0</td><td style="background:rgb(0,0,0);color:white">Negro</td></tr></tbody></table><p>Prueba diferentes combinaciones en el <a href="https://www.w3schools.com/colors/colors_rgb.asp" rel="noopener noreferrer" target="_blank">selector RGB</a>. Para identificar cada color podemos usar una variable con una letra:</p><div class="highlighted-code code-style-2 language-python"><div><pre><code>c = (0, 0, 0)       # Fondo negro
+y = (255, 20, 147)  # Rosa
+q = (255, 255, 0)   # Amarillo
+m = (34, 139, 34)   # Verde</code></pre></div></div><p>¿Qué ocurre si cambiamos el valor del rojo de 255 a 100? ¿Y si los tres valores son iguales?</p><h3>Experimenta con los tres canales de luz</h3><p>RGB significa <em>Red, Green, Blue</em>. Cada LED tiene tres componentes luminosos. Cada canal admite 256 niveles, de 0 a 255. No se mezclan pinturas: se suman luces. Si los tres canales valen 0, el LED está apagado; si los tres valen 255, se obtiene blanco. Si los tres son iguales y están entre 0 y 255, se obtiene un gris de distinta intensidad.</p><p>Desplaza los controles R, G y B del laboratorio. Copia la tupla que aparece y utilízala para crear tu propia paleta de colores.</p><p><a href="../content/resources/laboratorio_pet.html" rel="noopener" target="_blank">Abrir el laboratorio interactivo en otra pestaña</a> (funciona sin Internet; no ejecuta Python, sirve para experimentar con los conceptos).</p><ol><li>Consigue naranja empezando con rojo y aumentando el verde.</li><li>¿Qué ocurre si a (255, 0, 0) le añadimos azul hasta 255?</li><li>Compara (255, 255, 255) y (50, 50, 50).</li><li>Diseña tres colores para tu mascota y anota sus valores.</li></ol></div></div></section></div></div>
+</div>
+</article><article class="box" id="block-mx7zspk3-5gztshffw">
+<header class="box-head"><h2 class="box-title">Comprueba lo que has aprendido</h2>
+<div class="box-icon exe-icon">
+<img alt="" src="../theme/icons/udl_exp_manipula.png" style="display:block;object-fit:contain;"/>
+</div>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content" id="idevice-mx7zspk3-ra5vu9m7w"><div class="exe-udlContent exe-udlContent-engagement"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>Antes de continuar, explica con tus palabras qué representan los tres números de una tupla RGB y cuántos LED hay en la matriz. Prueba tres colores diferentes. Si tienes un error, revisa las comas y los paréntesis.</p></div></div></section></div></div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<a class="nav-button nav-button-left" href="../html/2-que-es-un-astro-pi.html" title="Anterior"><span>Anterior</span></a>
+<a class="nav-button nav-button-right" href="../html/4-reto-1-pixel-art-y-animacion.html" title="Siguiente"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div class="cc cc-by-nc-sa" id="packageLicense"> <p> <span class="license-label">Licencia: </span><a class="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons: Reconocimiento - no comercial - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" rel="noopener" target="_blank"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>
